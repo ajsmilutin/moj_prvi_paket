@@ -1,0 +1,58 @@
+<mujoco model="moj_prvi_robot">
+  <default>
+    <default class="robot">
+      <default class="motor">
+        <joint />
+        <motor />
+      </default>
+      <default class="visual">
+        <geom material="visualgeom" contype="0" conaffinity="0" group="2" />
+      </default>
+      <default class="collision">
+        <geom material="collision_material" condim="3" contype="0" conaffinity="1" priority="1" group="1" solref="0.005 1" solimp="0.99 0.999 1e-05" friction="1 0.01 0.01" />
+      </default>
+    </default>
+  </default>
+
+  <compiler angle="radian" />
+
+  <asset>
+    <material name="baza_material" rgba="1 0 0 1" />
+    <material name="prvi_segment_material" rgba="0 1 0 1" />
+    <material name="drugi_segment_material" rgba="0 0 1 1" />
+    <material name="default_material" rgba="0.7 0.7 0.7 1" />
+    <material name="collision_material" rgba="1.0 0.28 0.1 0.9" />
+  </asset>
+
+  <worldbody>
+    <body name="baza" pos="0.00000000 0.00000000 0.00000000" quat="1 0 0 0" childclass="robot">
+      <geom name="baza_visual" pos="0 0 0.05" quat="1.0 0.0 0.0 0.0" material="baza_material" type="cylinder" size="0.5 0.05" class="visual" />
+      <body name="prvi_segment" pos="0 0 0.1" quat="1.0 0.0 0.0 0.0">
+        <joint name="prvi_zglob" type="hinge" ref="0.0" class="motor" range="-3.14 3.14" axis="0 0 1" />
+        <inertial pos="0 0 0.5" quat="1.0 0.0 0.0 0.0" mass="3.0" diaginertia="0.2525 0.26 0.0125" />
+        <geom name="prvi_segment_visual" pos="0 0 0.5" quat="1.0 0.0 0.0 0.0" material="prvi_segment_material" type="box" size="0.1 0.05 0.5" class="visual" />
+        <body name="drugi_segment" pos="0 0.1 0.90" quat="1.0 0.0 0.0 0.0">
+          <joint name="drugi_zglob" type="hinge" ref="0.0" class="motor" range="-3.14 3.14" axis="0 1 0" />
+          <inertial pos="0 0 0.3" quat="1.0 0.0 0.0 0.0" mass="3.0" diaginertia="0.1625 0.17 0.0125" />
+          <geom name="drugi_segment_visual" pos="0 0 0.3" quat="1.0 0.0 0.0 0.0" material="drugi_segment_material" type="box" size="0.1 0.05 0.4" class="visual" />
+        </body>
+      </body>
+      <site name="baza_site" pos="0 0 0" quat="1 0 0 0" />
+      <camera name="front_camera" mode="track" fovy="90.0" quat="4.329780281177467e-17 4.329780281177466e-17 0.7071067811865475 0.7071067811865476" pos="0.0 2.0 0.5" />
+      <camera name="side_camera" mode="track" fovy="90.0" quat="-0.5 -0.4999999999999999 0.5 0.5000000000000001" pos="-2.0 0.0 0.5" />
+    </body>
+  </worldbody>
+
+  <actuator>
+    <motor name="prvi_zglob_ctrl" joint="prvi_zglob" class="motor" />
+    <motor name="drugi_zglob_ctrl" joint="drugi_zglob" class="motor" />
+  </actuator>
+
+  <sensor>
+    <framepos name="baza_site_pos" objtype="site" objname="baza_site" />
+    <framequat name="baza_site_quat" objtype="site" objname="baza_site" />
+    <framelinvel name="baza_site_linvel" objtype="site" objname="baza_site" />
+    <frameangvel name="baza_site_angvel" objtype="site" objname="baza_site" />
+    <velocimeter name="baza_site_vel" site="baza_site" />
+  </sensor>
+</mujoco>

@@ -1,0 +1,7 @@
+<launch>
+
+    <node name="robot_state_publisher" pkg="robot_state_publisher" exec="robot_state_publisher">
+        <param name="robot_description" command="xacro --inorder $(find moj_prvi_paket)/urdf/moj_prvi_robot.urdf"/>
+    </node>
+
+</launch>

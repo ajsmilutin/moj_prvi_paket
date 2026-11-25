@@ -11,6 +11,7 @@ setup(
             ['resource/' + package_name]),
         ('share/' + package_name, ['package.xml']),
         ('share/' + package_name + '/launch', glob('launch/*launch.[pxy][yma]*')),
+        ('share/' + package_name + '/urdf', glob('urdf/*.urdf')),
     ],
     package_data={'': ['py.typed']},
     install_requires=['setuptools'],
@@ -27,7 +28,8 @@ setup(
     entry_points={
         'console_scripts': [
             'moj_prvi_cvor = moj_prvi_paket.moj_prvi_cvor:main',
-            'moj_drugi_cvor = moj_prvi_paket.moj_drugi_cvor:main'
+            'moj_drugi_cvor = moj_prvi_paket.moj_drugi_cvor:main',
+            'simulator = moj_prvi_paket.simulator:main',
         ],
     },
 )

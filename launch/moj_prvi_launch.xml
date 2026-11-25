@@ -2,19 +2,24 @@
     <arg name="ime_teme"/>
     <arg name="frekvencija" default="5.0"/>
     <arg name="pokreni_turtlesim" default="false"/>
+    <arg name="use_sim_time" default="false"/>
 
-    <node name="prvi_cvor_iz_launcha" pkg="moj_prvi_paket" exec="moj_prvi_cvor" namespace="prvi_namespace">
+    <node name="prvi_cvor_iz_launcha" pkg="moj_prvi_paket" exec="moj_prvi_cvor"  output="log">
         <param name="ime_teme" value="$(var ime_teme)"/>
         <param name="frekvencija" value="$(var frekvencija)"/>
         <param name="prag_temperature" value="30.0"/>
+        <param name="use_sim_time" value="$(var use_sim_time)"/>
     </node>
 
-    <node name="drugi_cvor" pkg="moj_prvi_paket" exec="moj_drugi_cvor" namespace="prvi_namespace">
+    <node name="drugi_cvor" pkg="moj_prvi_paket" exec="moj_drugi_cvor">
         <param name="ime_teme" value="$(var ime_teme)"/>
         <param name="ispis_poruke" value="true"/>
+        <param name="use_sim_time" value="$(var use_sim_time)"/>
     </node>
 
     <include file="$(find-pkg-share turtlesim)/launch/multisim.launch.py" if="$(var pokreni_turtlesim)" />
 
-    <node name="rviz2" pkg="rviz2" exec="rviz2" unless="$(var pokreni_turtlesim)" />
+    <node name="rviz2" pkg="rviz2" exec="rviz2" unless="$(var pokreni_turtlesim)">
+        <param name="use_sim_time" value="$(var use_sim_time)"/>
+    </node>
 </launch>
